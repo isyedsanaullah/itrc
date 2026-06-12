@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   THEME TOKENS  (Tailwind v4 CSS-first config)
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* ── Brand Colors ─────────────────────────────── */
+  --color-green-brand:   #10ad3a;
+  --color-green-dark:    #0a7a28;
+  --color-green-deeper:  #064d18;
+  --color-green-light:   #3dcf60;
+  --color-green-soft:    #d4f5dc;
+  --color-green-glow:    rgba(16, 173, 58, 0.15);
+
+  --color-gold-brand:    #917317;
+  --color-gold-light:    #c9a940;
+  --color-gold-bright:   #e8c547;
+  --color-gold-soft:     #f5e9c0;
+  --color-gold-dim:      #5a480e;
+
+  /* ── Dark Theme ───────────────────────────────── */
+  --color-dark-bg:       #1c1b1b;
+  --color-dark-surface:  #242323;
+  --color-dark-raised:   #2a2929;
+  --color-dark-border:   #2e2d2d;
+  --color-dark-line:     #3a3939;
+
+  /* ── Light Theme ──────────────────────────────── */
+  --color-light-bg:      #f0ebeb;
+  --color-light-surface: #ffffff;
+  --color-light-border:  #e0d9d9;
+  --color-light-muted:   #c8c0c0;
+
+  /* ── Text ─────────────────────────────────────── */
+  --color-text-primary:  #f5f4f4;
+  --color-text-secondary:#a09e9e;
+  --color-text-muted:    #6b6969;
+  --color-text-dark:     #1c1b1b;
+  --color-text-dark-sec: #4a4848;
+
+  /* ── Glass ────────────────────────────────────── */
+  --color-glass-white:   rgba(255, 255, 255, 0.06);
+  --color-glass-white-md:rgba(255, 255, 255, 0.10);
+  --color-glass-green:   rgba(16, 173, 58, 0.08);
+  --color-glass-dark:    rgba(28, 27, 27, 0.75);
+
+  /* ── Typography ───────────────────────────────── */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* ── Shadows ──────────────────────────────────── */
+  --shadow-glow-green: 0 0 40px rgba(16, 173, 58, 0.25);
+  --shadow-glow-gold:  0 0 40px rgba(145, 115, 23, 0.30);
+  --shadow-card:       0 4px 24px rgba(0, 0, 0, 0.40);
+  --shadow-card-hover: 0 8px 40px rgba(0, 0, 0, 0.60);
+
+  /* ── Radius ───────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BASE LAYER  — put ALL resets here so Tailwind utilities win
+   ───────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  /* Override any stale Vite scaffold constraints on #root */
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    border: none;
+    display: block;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(16, 173, 58, 0.30);
+    color: #fff;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-dark-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-green-dark);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-green-brand); }
+
+  /* Input focus rings */
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(16, 173, 58, 0.40);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   COMPONENT LAYER — named utility classes that can be overridden
+   ───────────────────────────────────────────────────────────── */
+@layer components {
+  /* Typography */
+  .font-display { font-family: var(--font-display); }
+  .font-body    { font-family: var(--font-body); }
+  .font-mono    { font-family: var(--font-mono); }
+
+  /* Gradient Text */
+  .gradient-text-green {
+    background: linear-gradient(135deg, var(--color-green-brand) 0%, var(--color-green-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, var(--color-gold-brand) 0%, var(--color-gold-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-white {
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass Morphism */
+  .glass {
+    background: var(--color-glass-white);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-green {
+    background: var(--color-glass-green);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(16, 173, 58, 0.15);
+  }
+
+  .glass-dark {
+    background: var(--color-glass-dark);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-dark-border);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-gradient-dark {
+    background: linear-gradient(135deg, #1c1b1b 0%, #222120 50%, #1a1a19 100%);
+  }
+
+  .bg-gradient-green {
+    background: linear-gradient(135deg, var(--color-green-deeper) 0%, var(--color-green-dark) 100%);
+  }
+
+  .bg-gradient-radial-green {
+    background: radial-gradient(ellipse at center, rgba(16,173,58,0.12) 0%, transparent 70%);
+  }
+
+  /* Glow Effects */
+  .glow-green { box-shadow: var(--shadow-glow-green); }
+  .glow-gold  { box-shadow: var(--shadow-glow-gold); }
+
+  /* Noise Texture Overlay */
+  .noise-overlay { position: relative; }
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Hero Gradient Overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(28,27,27,0.3) 0%,
+      rgba(28,27,27,0.5) 50%,
+      rgba(28,27,27,0.95) 100%
+    );
+  }
+
+  /* Hero Gradient Overlay for Inner Pages */
+  .hero-gradient-overlay {
+    background: linear-gradient(
+      to top right,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.65) 35%,
+      rgba(0, 0, 0, 0.25) 60%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  /* Premium background image overlay (Green-black tint on left, Gold-black tint on right) */
+  .premium-image-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(10, 35, 20, 0.65) 0%,
+      rgba(10, 35, 20, 0.50) 35%,
+      rgba(45, 30, 5, 0.35) 70%,
+      rgba(45, 30, 5, 0.45) 100%
+    );
+  }
+
+  @media (min-width: 1024px) {
+    .premium-image-overlay {
+      background: linear-gradient(
+        to right,
+        rgba(10, 35, 20, 0.65) 0%,
+        rgba(10, 35, 20, 0.50) 35%,
+        rgba(45, 30, 5, 0.35) 70%,
+        rgba(45, 30, 5, 0.45) 100%
+      );
+    }
+  }
+
+  /* Section Transition Overlay */
+  .section-transition-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    transform: translateY(-100%);
+    pointer-events: none;
+    z-index: 10;
+    background: 
+      linear-gradient(to top, var(--color-section-bg, #1c1b1b) 10%, rgba(28, 27, 27, 0.8) 40%, transparent 100%),
+      linear-gradient(to right, rgba(10, 35, 20, 0.55) 0%, rgba(45, 30, 5, 0.35) 100%);
+    mask-image: linear-gradient(to top, black 20%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 20%, transparent 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-gradient-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.65) 35%,
+        rgba(0, 0, 0, 0.25) 60%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+  }
+
+  /* Section Spacing */
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+  }
+
+  /* Container */
+  .container-custom {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-custom {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-custom {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Page Transitions */
+  .page-enter { opacity: 0; transform: translateY(20px); }
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .page-exit { opacity: 1; }
+  .page-exit-active { opacity: 0; transition: opacity 0.3s ease; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ANIMATIONS  (keyframes go outside layers — they're global)
+   ───────────────────────────────────────────────────────────── */
+@keyframes border-spin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+/* Animated Border */
+.animated-border { position: relative; }
+.animated-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-green-brand), var(--color-gold-brand), var(--color-green-brand));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-spin 4s linear infinite;
+  background-size: 200% 200%;
+}

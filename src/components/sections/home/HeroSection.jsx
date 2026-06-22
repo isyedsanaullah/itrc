@@ -1,10 +1,8 @@
-import { useRef, useState, useEffect, lazy, Suspense } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { MdKeyboardArrowRight, MdMail } from 'react-icons/md'
 import { gsap } from 'gsap'
-
-const HeroCanvas = lazy(() => import('../../three/HeroCanvas'))
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -76,10 +74,20 @@ export default function HeroSection() {
       className="relative min-h-screen flex flex-col justify-between items-center overflow-hidden bg-[#1c1b1b]"
     >
 
-      {/* ── R3F Particle Canvas ─────────────────── */}
-      <Suspense fallback={null}>
-        <HeroCanvas />
-      </Suspense>
+      {/* ── Video Background ─────────────────── */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/images/bg-hero.jpg"
+        className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+      >
+        <source src="/images/video1.mp4" type="video/mp4" />
+      </video>
+
+      {/* Blackish Overlay */}
+      <div className="absolute inset-0 bg-black/50 z-[1] pointer-events-none" />
 
       {/* ── Gradient Overlays ───────────────────── */}
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#1c1b1b]/60 via-[#1c1b1b]/40 to-[#1c1b1b]" />

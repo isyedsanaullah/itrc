@@ -20,12 +20,13 @@ export default function FacilitiesPreview() {
     <section
       className="relative py-16 md:py-24 lg:py-32 overflow-hidden"
       style={{
-        backgroundImage: "url('/images/hero7.jpg')",
+        backgroundImage: "url('/images/bg12.jpg')",
         backgroundAttachment: 'fixed',
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }}
     >
+
       {/* Enhanced Dark overlay with gradient */}
       <div className="absolute inset-0 z-0 bg-gradient-to-br from-black/80 via-black/70 to-black/90" />
 

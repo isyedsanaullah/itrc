@@ -21,7 +21,7 @@ const highlights = [
     description: "ITRC is recognized across Pakistan's tobacco industry for its commitment to innovation, leadership, and service excellence. We invest in environmentally responsible practices.",
     color: 'gold',
     tags: ['Innovation', 'Sustainability', 'Eco-Friendly'],
-    image: '/images/fcv premium.jpeg',
+    image: '/images/bg14.png',
     layout: 'even',
     certs: ['ISO Certified', 'HACCP Compliant']
   },
@@ -41,7 +41,7 @@ const highlights = [
     description: 'We invest continuously in our workforce, conducting regular training in advanced processing technologies, safety compliance, and grading standards.',
     color: 'gold',
     tags: ['Expertise', 'Safety', 'Continuous Learning'],
-    image: '/images/barlay premium.jpeg',
+    image: '/images/bg15.png',
     layout: 'even-gold',
     training: ['500+ Trained', 'Annual Workshops']
   },
@@ -83,7 +83,7 @@ export default function CorporateHighlights() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: false, margin: '-80px' }}
           className="text-center max-w-3xl mx-auto"
         >
           <motion.div variants={fadeInUp}>
@@ -127,7 +127,7 @@ export default function CorporateHighlights() {
                     <motion.div
                       initial={{ opacity: 0, x: layout === 'odd' ? -40 : 40 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: '-60px' }}
+                      viewport={{ once: false, margin: '-60px' }}
                       transition={{ duration: 0.6, ease: "easeOut" }}
                       className={layout === 'odd-reverse' ? 'md:order-2' : ''}
                     >
@@ -201,7 +201,7 @@ export default function CorporateHighlights() {
                     <motion.div
                       initial={{ opacity: 0, x: layout === 'odd' ? 40 : -40 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: '-60px' }}
+                      viewport={{ once: false, margin: '-60px' }}
                       transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
                       className={`relative rounded-2xl overflow-hidden aspect-[16/10] bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f] border ${color === 'green' ? 'border-[#10ad3a]/20' : 'border-[#c9a940]/20'
                         } group shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-500 ${layout === 'odd-reverse' ? 'md:order-1' : ''}`}
@@ -255,7 +255,7 @@ export default function CorporateHighlights() {
                   <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
+                    viewport={{ once: false, margin: '-80px' }}
                     transition={{ duration: 0.7, ease: "easeOut" }}
                     className="max-w-xl lg:max-w-2xl"
                   >

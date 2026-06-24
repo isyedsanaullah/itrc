@@ -14,13 +14,13 @@ const gltSteps = [
 
 export default function FacilitiesPreview() {
   const statsRef = useRef(null)
-  const isStatsInView = useInView(statsRef, { once: true, margin: "-100px" })
+  const isStatsInView = useInView(statsRef, { once: false, margin: "-100px" })
 
   return (
     <section
       className="relative py-16 md:py-24 lg:py-32 overflow-hidden"
       style={{
-        backgroundImage: "url('/images/bg12.jpg')",
+        backgroundImage: "url('/images/bg16.png')",
         backgroundAttachment: 'fixed',
         backgroundSize: 'cover',
         backgroundPosition: 'center'
@@ -28,7 +28,7 @@ export default function FacilitiesPreview() {
     >
 
       {/* Enhanced Dark overlay with gradient */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-br from-black/80 via-black/70 to-black/90" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-black/50 via-black/40 to-black/60" />
 
       {/* Subtle pattern overlay */}
       <div className="absolute inset-0 z-0 opacity-10"
@@ -50,7 +50,7 @@ export default function FacilitiesPreview() {
             variants={fadeInLeft}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: false, margin: '-80px' }}
             transition={{ duration: 0.8 }}
             className="relative order-2 lg:order-1"
           >
@@ -63,7 +63,7 @@ export default function FacilitiesPreview() {
               ref={statsRef}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               transition={{ delay: 0.2, duration: 0.6 }}
               className="rounded-2xl bg-gradient-to-br from-black/60 to-black/40 backdrop-blur-md border border-[#c9a940]/30 p-6 md:p-8 shadow-2xl hover:shadow-[0_0_50px_rgba(201,169,64,0.15)] transition-shadow duration-500"
             >
@@ -118,7 +118,7 @@ export default function FacilitiesPreview() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: false, margin: '-80px' }}
             className="order-1 lg:order-2"
           >
             <motion.div variants={fadeInRight}>
@@ -147,7 +147,7 @@ export default function FacilitiesPreview() {
                   key={title}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false }}
                   transition={{ delay: idx * 0.1, duration: 0.4 }}
                   whileHover={{ x: 5, transition: { type: "spring", stiffness: 300 } }}
                   className="group flex gap-3 md:gap-4 items-start p-3 md:p-4 rounded-xl border border-white/[0.08] bg-gradient-to-br from-black/50 to-black/30 backdrop-blur-sm hover:border-[#c9a940]/40 hover:bg-black/60 transition-all duration-300"

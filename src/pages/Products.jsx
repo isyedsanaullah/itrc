@@ -385,7 +385,7 @@ export default function Products() {
         className="py-20 border-t border-white/[0.06] relative overflow-hidden bg-fixed bg-cover bg-center"
       >
         {/* Enhanced Dark overlay for better text visibility */}
-        <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/80 to-black/90 pointer-events-none z-0" />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/55 via-black/45 to-black/65 pointer-events-none z-0" />
 
         {/* Subtle pattern overlay */}
         <div className="absolute inset-0 opacity-10 pointer-events-none z-0">

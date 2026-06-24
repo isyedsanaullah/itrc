@@ -27,7 +27,7 @@ export default function CtaSection({ bgImage }) {
       className={`py-20 md:py-28 lg:py-32 relative overflow-hidden ${bgImage ? 'bg-fixed bg-cover bg-center' : 'bg-gradient-to-br from-[#141313] to-[#1c1b1b]'}`}
     >
       {/* Enhanced Dark overlay for background image */}
-      {bgImage && <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/80 to-black/90 z-0 pointer-events-none" />}
+      {bgImage && <div className="absolute inset-0 bg-gradient-to-br from-black/55 via-black/45 to-black/65 z-0 pointer-events-none" />}
 
       {/* Animated gradient background */}
       <div className={`absolute inset-0 bg-gradient-to-br from-[#064d18]/30 via-transparent to-[#1c1b1b]/40 z-[1] pointer-events-none`} />

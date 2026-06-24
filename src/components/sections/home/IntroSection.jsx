@@ -4,7 +4,15 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { MdKeyboardArrowRight, MdVerified, MdPrecisionManufacturing, MdEco } from 'react-icons/md'
 import { SectionLabel } from '../../ui/Badge'
 import GlassCard from '../../ui/GlassCard'
-import { staggerContainer, fadeInUp, fadeInLeft, fadeInRight } from '../../../animations/variants'
+import { staggerContainer, fadeInUp, fadeInLeft, fadeInRight, fadeIn } from '../../../animations/variants'
+
+const fadeInRightGlass = {
+  hidden:  { x: 50 },
+  visible: {
+    x: 0,
+    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }
+  }
+}
 
 const features = [
   {
@@ -48,7 +56,7 @@ export default function IntroSection() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: "url('/images/barlay premium.jpeg')",
+          backgroundImage: "url('/images/bg13.png')",
           backgroundAttachment: 'fixed',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
@@ -56,7 +64,7 @@ export default function IntroSection() {
       />
 
       {/* Enhanced Dark overlay with gradient */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
 
       {/* Subtle pattern overlay for texture */}
       <div className="absolute inset-0 z-0 opacity-20"
@@ -138,33 +146,38 @@ export default function IntroSection() {
             {features.map(({ icon: Icon, title, description, color }, i) => (
               <motion.div
                 key={title}
-                variants={fadeInRight}
+                variants={fadeInRightGlass}
                 custom={i}
                 whileHover={{ x: 8, transition: { type: "spring", stiffness: 300 } }}
               >
                 <GlassCard
                   variant={color}
                   hoverable
-                  className="p-4 md:p-5 lg:p-6 flex items-start gap-3 md:gap-4 bg-black/40 backdrop-blur-md hover:bg-black/50 transition-all duration-300 border border-white/10 hover:border-white/20"
+                  className="p-4 md:p-5 lg:p-6 bg-black/40 backdrop-blur-md hover:bg-black/50 transition-all duration-300 border border-white/10 hover:border-white/20"
                 >
-                  <div className={`p-2.5 md:p-3 rounded-xl shrink-0 transition-all duration-300 ${color === 'green'
-                    ? 'bg-[#10ad3a]/20 text-[#10ad3a] group-hover:bg-[#10ad3a]/30'
-                    : 'bg-[#c9a940]/20 text-[#c9a940] group-hover:bg-[#c9a940]/30'
-                    }`}>
-                    <Icon size={20} className="md:w-6 md:h-6" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-display font-bold text-white text-sm md:text-base lg:text-lg mb-1">
-                      {title}
-                    </h3>
-                    <p className="text-white/60 text-xs md:text-sm leading-relaxed">
-                      {description}
-                    </p>
-                  </div>
-                  {/* Decorative arrow indicator on hover */}
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white/30">
-                    <MdKeyboardArrowRight size={20} />
-                  </div>
+                  <motion.div
+                    variants={fadeIn}
+                    className="w-full flex items-start gap-3 md:gap-4"
+                  >
+                    <div className={`p-2.5 md:p-3 rounded-xl shrink-0 transition-all duration-300 ${color === 'green'
+                      ? 'bg-[#10ad3a]/20 text-[#10ad3a] group-hover:bg-[#10ad3a]/30'
+                      : 'bg-[#c9a940]/20 text-[#c9a940] group-hover:bg-[#c9a940]/30'
+                      }`}>
+                      <Icon size={20} className="md:w-6 md:h-6" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display font-bold text-white text-sm md:text-base lg:text-lg mb-1">
+                        {title}
+                      </h3>
+                      <p className="text-white/60 text-xs md:text-sm leading-relaxed">
+                        {description}
+                      </p>
+                    </div>
+                    {/* Decorative arrow indicator on hover */}
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white/30">
+                      <MdKeyboardArrowRight size={20} />
+                    </div>
+                  </motion.div>
                 </GlassCard>
               </motion.div>
             ))}

@@ -30,10 +30,27 @@ export default function Navbar() {
   const location = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const handleScroll = () => {
+      const firstSection = document.querySelector('section')
+      let heroHeight = firstSection ? firstSection.offsetHeight : 500
+      if (heroHeight < 150) {
+        heroHeight = 500
+      }
+      setScrolled(window.scrollY > (heroHeight - 80))
+    }
+
+    // Small delay to ensure the DOM has loaded/updated after location changes
+    const timer = setTimeout(handleScroll, 100)
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
+
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
+  }, [location.pathname])
 
   useEffect(() => { setMenuOpen(false) }, [location.pathname])
 
@@ -46,10 +63,10 @@ export default function Navbar() {
         transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
         className={`
           fixed top-0 left-0 right-0 z-50
-          transition-all duration-500
+          transition-all duration-500 ease-in-out
           ${scrolled
-            ? 'bg-[#1c1b1b]/95 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_4px_30px_rgba(0,0,0,0.4)]'
-            : 'bg-transparent'
+            ? 'bg-[#1c1b1b]/70 backdrop-blur-md border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.3)]'
+            : 'bg-transparent border-b border-transparent shadow-none'
           }
         `}
       >
